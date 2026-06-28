@@ -6,6 +6,7 @@ export const catLitters = sqliteTable("cat_litters", {
   name: text("name").notNull(),
   type: text("type").notNull(),
   price: real("price").notNull(),
+  liters: real("liters").notNull(),
   rating: integer("rating").notNull(),
   notes: text("notes"),
   createdAt: text("created_at").notNull(),

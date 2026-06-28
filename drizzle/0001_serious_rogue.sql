@@ -1,0 +1,1 @@
+ALTER TABLE `cat_litters` ADD `liters` real NOT NULL;
