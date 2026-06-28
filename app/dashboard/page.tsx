@@ -1,9 +1,13 @@
 import { db } from "@/db";
 import { catLitters } from "@/db/schema";
+import { desc } from "drizzle-orm";
 import { createCatLitter, deleteCatLitter } from "./actions";
 
 export default async function DashboardPage() {
-  const litters = await db.select().from(catLitters);
+  const litters = await db
+    .select()
+    .from(catLitters)
+    .orderBy(desc(catLitters.createdAt));
 
   return (
     <main className="mx-auto max-w-3xl p-8">
@@ -88,9 +92,13 @@ export default async function DashboardPage() {
                 {litter.notes && <p>Notas: {litter.notes}</p>}
 
                 <form action={deleteCatLitter} className="mt-4">
-                <input type="hidden" name="id" value={litter.id} />
-                <button type="submit"
-                className="rounded bg-red-600 px-3 py-1 text-sm text-white hover:bg-red-700" > Borrar </button>
+                  <input type="hidden" name="id" value={litter.id} />
+                  <button
+                    type="submit"
+                    className="rounded bg-red-600 px-3 py-1 text-sm text-white hover:bg-red-700"
+                  >
+                    Borrar
+                  </button>
                 </form>
               </li>
             );
