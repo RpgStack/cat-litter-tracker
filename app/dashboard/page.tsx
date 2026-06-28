@@ -1,6 +1,6 @@
 import { db } from "@/db";
 import { catLitters } from "@/db/schema";
-import { createCatLitter } from "./actions";
+import { createCatLitter, deleteCatLitter } from "./actions";
 
 export default async function DashboardPage() {
   const litters = await db.select().from(catLitters);
@@ -86,6 +86,12 @@ export default async function DashboardPage() {
                 <p>Valoración: {litter.rating}/10</p>
 
                 {litter.notes && <p>Notas: {litter.notes}</p>}
+
+                <form action={deleteCatLitter} className="mt-4">
+                <input type="hidden" name="id" value={litter.id} />
+                <button type="submit"
+                className="rounded bg-red-600 px-3 py-1 text-sm text-white hover:bg-red-700" > Borrar </button>
+                </form>
               </li>
             );
           })}

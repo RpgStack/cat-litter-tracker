@@ -3,6 +3,7 @@
 import { db } from "@/db";
 import { catLitters } from "@/db/schema";
 import { revalidatePath } from "next/cache";
+import { eq } from "drizzle-orm";
 
 export async function createCatLitter(formData: FormData) {
   const brand = formData.get("brand") as string;
@@ -23,6 +24,14 @@ export async function createCatLitter(formData: FormData) {
     notes,
     createdAt: new Date().toISOString(),
   });
+
+  revalidatePath("/dashboard");
+}
+
+export async function deleteCatLitter(formData: FormData) {
+  const id = Number(formData.get("id"));
+
+  await db.delete(catLitters).where(eq(catLitters.id, id));
 
   revalidatePath("/dashboard");
 }
