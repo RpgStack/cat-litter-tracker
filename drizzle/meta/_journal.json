@@ -15,6 +15,13 @@
       "when": 1782661574638,
       "tag": "0001_serious_rogue",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1782666587691,
+      "tag": "0002_productive_impossible_man",
+      "breakpoints": true
     }
   ]
 }
